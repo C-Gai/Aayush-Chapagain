@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Education — Aayush Chapagain</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    
+    .timeline { position: relative; padding-left: 2rem; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, var(--accent), var(--neon), transparent);
+    }
+    .tl-item {
+      position: relative;
+      margin-bottom: 3rem;
+      padding-left: 2rem;
+    }
+    .tl-dot {
+      position: absolute;
+      left: -2.45rem;
+      top: 0.35rem;
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--bg-primary);
+      box-shadow: 0 0 0 3px rgba(233,69,96,0.3);
+    }
+    .tl-dot.current {
+      background: var(--neon);
+      box-shadow: 0 0 0 3px rgba(0,212,255,0.3), 0 0 12px rgba(0,212,255,0.4);
+      animation: pulse 2s ease infinite;
+    }
+    @keyframes pulse {
+      0%,100% { box-shadow: 0 0 0 3px rgba(0,212,255,0.3), 0 0 12px rgba(0,212,255,0.4); }
+      50%      { box-shadow: 0 0 0 6px rgba(0,212,255,0.1), 0 0 20px rgba(0,212,255,0.6); }
+    }
+    .tl-date {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      margin-bottom: 0.5rem;
+    }
+    .tl-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      transition: all var(--transition);
+    }
+    .tl-card:hover {
+      border-color: var(--border-accent);
+      background: var(--bg-card-hover);
+    }
+    .tl-institution {
+      font-family: var(--font-head);
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+    .tl-degree {
+      color: var(--accent);
+      font-weight: 500;
+      font-size: 0.95rem;
+      margin-bottom: 0.75rem;
+    }
+    .tl-desc { color: var(--text-secondary); font-size: 0.88rem; line-height: 1.7; margin-bottom: 1rem; }
+    .subject-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 0.5rem;
+    }
+    .subject-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+    .subject-item::before { content: '◆'; color: var(--accent); font-size: 0.4rem; }
+
+    
+    .cert-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px,1fr)); gap:1rem; }
+    .cert-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.25rem;
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      transition: all var(--transition);
+    }
+    .cert-card:hover { border-color: var(--border-accent); background: var(--bg-card-hover); }
+    .cert-icon { font-size: 1.75rem; flex-shrink: 0; }
+    .cert-name { font-weight: 600; font-size: 0.9rem; margin-bottom: 0.25rem; }
+    .cert-issuer { font-size: 0.78rem; color: var(--text-muted); font-family: var(--font-mono); }
+  </style>
+</head>
+<body>
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">AC<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="skills.html">Skills</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="education.html">Education</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="page-wrapper">
+  <div class="page-hero">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span class="sep">/</span><span class="current">Education</span></nav>
+    <h1 class="page-hero-title">My <span>Education</span></h1>
+    <p class="page-hero-desc">My academic journey and the foundations that shape how I think about technology.</p>
+  </div>
+
+  <section class="section" style="padding-top:1rem">
+    <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:4rem;align-items:start">
+      <div>
+        <div class="timeline">
+
+          <div class="tl-item fade-up d1">
+            <div class="tl-dot current"></div>
+            <div class="tl-date">2026 — PRESENT</div>
+            <div class="tl-card">
+              <div class="tl-institution">Wentworth Institute of Higher Education</div>
+              <div class="tl-degree">Bachelor of Information Technology</div>
+              <div class="tl-desc">Currently in my first year, studying core IT fundamentals including web development, networking, databases, and software engineering principles. Maintaining strong academic performance while building a practical project portfolio.</div>
+              <span class="tag" style="margin-bottom:1rem;display:inline-block">📍 Sydney, NSW</span>
+              <div class="tl-date" style="margin-bottom:0.5rem">Subjects Completed / Underway</div>
+              <div class="subject-list">
+                <div class="subject-item">ICT114 Web Development</div>
+                <div class="subject-item">ICT101 IT Fundamentals</div>
+                <div class="subject-item">ICT115 Database Systems</div>
+                <div class="subject-item">ICT120 Networking Basics</div>
+                <div class="subject-item">ICT105 Programming 1</div>
+                <div class="subject-item">ICT130 Systems Analysis</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tl-item fade-up d2">
+            <div class="tl-dot"></div>
+            <div class="tl-date">2024</div>
+            <div class="tl-card">
+              <div class="tl-institution">English Language Study</div>
+              <div class="tl-degree">Academic English Program</div>
+              <div class="tl-desc">Completed an academic English language program to meet university entry requirements prior to commencing the Bachelor of IT degree in Australia.</div>
+            </div>
+          </div>
+
+          <div class="tl-item fade-up d3">
+            <div class="tl-dot"></div>
+            <div class="tl-date">2019 — 2023</div>
+            <div class="tl-card">
+              <div class="tl-institution">Secondary School — Nepal</div>
+              <div class="tl-degree">Higher Secondary Education (Science Stream)</div>
+              <div class="tl-desc">Completed secondary schooling in Nepal with a focus on science subjects — Mathematics, Physics, and Computer Science. Developed a strong interest in programming through elective IT coursework.</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div>
+        <span class="section-label fade-up">Credentials</span>
+        <h2 class="section-title fade-up d1" style="font-size:1.6rem;margin-bottom:1.5rem">Certificates &amp; Learning</h2>
+
+        <div class="cert-grid">
+          <div class="cert-card fade-up d1">
+            <div class="cert-icon">🏅</div>
+            <div>
+              <div class="cert-name">Responsive Web Design</div>
+              <div class="cert-issuer">freeCodeCamp · 2025</div>
+            </div>
+          </div>
+          <div class="cert-card fade-up d2">
+            <div class="cert-icon">🐍</div>
+            <div>
+              <div class="cert-name">Python for Beginners</div>
+              <div class="cert-issuer">Coursera / Google · 2025</div>
+            </div>
+          </div>
+          <div class="cert-card fade-up d3">
+            <div class="cert-icon">🗄️</div>
+            <div>
+              <div class="cert-name">Intro to SQL</div>
+              <div class="cert-issuer">Kaggle Learn · 2025</div>
+            </div>
+          </div>
+          <div class="cert-card fade-up d4">
+            <div class="cert-icon">🌐</div>
+            <div>
+              <div class="cert-name">JavaScript Essentials</div>
+              <div class="cert-issuer">Codecademy · 2026</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card fade-up d5" style="margin-top:2rem">
+          <div style="font-family:var(--font-head);font-weight:700;margin-bottom:0.75rem">🎯 Academic Goals</div>
+          <ul style="color:var(--text-secondary);font-size:0.88rem;line-height:2">
+            <li>◆ Complete Bachelor of IT with Distinction</li>
+            <li>◆ Secure a web development internship in 2027</li>
+            <li>◆ Build a capstone full-stack web application</li>
+            <li>◆ Obtain AWS Cloud Practitioner certification</li>
+            <li>◆ Contribute to open-source projects</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <nav class="footer-links"><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="skills.html">Skills</a><a href="contact.html">Contact</a></nav>
+    <div class="footer-social"><a href="#" aria-label="GitHub">GH</a><a href="#" aria-label="LinkedIn">LI</a><a href="#" aria-label="Email">✉</a></div>
+    <p class="footer-copy">© 2026 Aayush Chapagain · ICT114 Web Development · Wentworth Institute</p>
+  </div>
+</footer>
+<button id="back-to-top" aria-label="Back to top">↑</button>
+<script src="main.js"></script>
+</body>
+</html>

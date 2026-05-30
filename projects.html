@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects — Aayush Chapagain</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.75rem;
+    }
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: all var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+    .project-card:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 12px 40px rgba(233,69,96,0.18);
+    }
+    .project-thumb {
+      height: 180px;
+      background: var(--bg-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+    .project-thumb::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(233,69,96,0.08), rgba(0,212,255,0.05));
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+    .project-card:hover .project-thumb::after { opacity: 1; }
+    .project-num {
+      position: absolute;
+      top: 1rem; right: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+    .project-body {
+      padding: 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .project-title {
+      font-family: var(--font-head);
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.02em;
+    }
+    .project-desc {
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      line-height: 1.7;
+      flex: 1;
+      margin-bottom: 1.25rem;
+    }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.25rem; }
+    .project-links {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: auto;
+    }
+    .project-links a {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--radius-sm);
+      transition: all var(--transition);
+    }
+    .project-links a:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+      background: var(--accent-dim);
+    }
+    .featured-badge {
+      position: absolute;
+      top: 1rem; left: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      padding: 0.2rem 0.5rem;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 4px;
+      letter-spacing: 0.05em;
+    }
+    
+    .filter-bar {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+    .filter-pill {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 0.4rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .filter-pill:hover, .filter-pill.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-dim);
+    }
+  </style>
+</head>
+<body>
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">AC<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="skills.html">Skills</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="education.html">Education</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="page-wrapper">
+  <div class="page-hero">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span class="sep">/</span><span class="current">Projects</span></nav>
+    <h1 class="page-hero-title">My <span>Projects</span></h1>
+    <p class="page-hero-desc">A collection of academic and personal projects demonstrating my growth as a developer.</p>
+  </div>
+
+  <section class="section" style="padding-top:1rem">
+    <div class="filter-bar fade-up">
+      <button class="filter-pill active" data-filter="all">All Projects</button>
+      <button class="filter-pill" data-filter="web">Web</button>
+      <button class="filter-pill" data-filter="python">Python</button>
+      <button class="filter-pill" data-filter="database">Database</button>
+    </div>
+
+    <div class="projects-grid">
+
+      <div class="project-card fade-up d1" data-category="web">
+        <div class="project-thumb">
+          🌐
+          <span class="project-num">#01</span>
+          <span class="featured-badge">Featured</span>
+        </div>
+        <div class="project-body">
+          <div class="project-title">Personal Portfolio Website</div>
+          <div class="project-desc">This very website! A multi-page personal portfolio built from scratch using HTML5, CSS3, and vanilla JavaScript. Features CSS3 animations, a validated contact form, responsive design, and dark mode aesthetics.</div>
+          <div class="project-tags">
+            <span class="tag">HTML5</span>
+            <span class="tag">CSS3</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag tag-accent">Responsive</span>
+          </div>
+          <div class="project-links">
+            <a href="#">Live Demo →</a>
+            <a href="#">GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card fade-up d2" data-category="web">
+        <div class="project-thumb">🛒<span class="project-num">#02</span></div>
+        <div class="project-body">
+          <div class="project-title">Campus Marketplace</div>
+          <div class="project-desc">A buy-and-sell web application designed for university students to exchange textbooks and supplies. Built with HTML/CSS/JS frontend and a Python Flask backend with SQLite database.</div>
+          <div class="project-tags">
+            <span class="tag">HTML5</span>
+            <span class="tag">CSS3</span>
+            <span class="tag tag-accent">Python</span>
+            <span class="tag">SQLite</span>
+          </div>
+          <div class="project-links">
+            <a href="#">View Project</a>
+            <a href="#">GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card fade-up d3" data-category="python">
+        <div class="project-thumb">🌦️<span class="project-num">#03</span></div>
+        <div class="project-body">
+          <div class="project-title">Weather Dashboard</div>
+          <div class="project-desc">A Python-based CLI and web dashboard that fetches live weather data from the OpenWeatherMap API, displays 5-day forecasts, and stores history in a local database for trend analysis.</div>
+          <div class="project-tags">
+            <span class="tag tag-accent">Python</span>
+            <span class="tag">REST API</span>
+            <span class="tag">JSON</span>
+            <span class="tag">MySQL</span>
+          </div>
+          <div class="project-links">
+            <a href="#">View Project</a>
+            <a href="#">GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card fade-up d4" data-category="database">
+        <div class="project-thumb">📚<span class="project-num">#04</span></div>
+        <div class="project-body">
+          <div class="project-title">Library Management System</div>
+          <div class="project-desc">A relational database system designed for a small library. Includes ER diagram, normalised schema to 3NF, stored procedures for borrowing/returns, and a simple HTML front-end for staff use.</div>
+          <div class="project-tags">
+            <span class="tag">MySQL</span>
+            <span class="tag">SQL</span>
+            <span class="tag">HTML5</span>
+            <span class="tag tag-accent">Database Design</span>
+          </div>
+          <div class="project-links">
+            <a href="#">View Project</a>
+            <a href="#">GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card fade-up d5" data-category="python">
+        <div class="project-thumb">🎮<span class="project-num">#05</span></div>
+        <div class="project-body">
+          <div class="project-title">Quiz Game App</div>
+          <div class="project-desc">An interactive multiple-choice quiz application built in Python using Tkinter. Supports multiple categories, tracks scores, and saves high scores to a JSON file. Great for demonstrating OOP principles.</div>
+          <div class="project-tags">
+            <span class="tag tag-accent">Python</span>
+            <span class="tag">Tkinter</span>
+            <span class="tag">OOP</span>
+            <span class="tag">JSON</span>
+          </div>
+          <div class="project-links">
+            <a href="#">View Project</a>
+            <a href="#">GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card fade-up d6" data-category="web">
+        <div class="project-thumb">📝<span class="project-num">#06</span></div>
+        <div class="project-body">
+          <div class="project-title">Task Manager Web App</div>
+          <div class="project-desc">A browser-based task manager with drag-and-drop kanban board functionality. Tasks persist via localStorage, with priority levels, due date tracking, and category filtering — all in vanilla JS.</div>
+          <div class="project-tags">
+            <span class="tag">HTML5</span>
+            <span class="tag">CSS3</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag tag-accent">LocalStorage</span>
+          </div>
+          <div class="project-links">
+            <a href="#">Live Demo →</a>
+            <a href="#">GitHub</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <nav class="footer-links"><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="skills.html">Skills</a><a href="contact.html">Contact</a></nav>
+    <div class="footer-social"><a href="#" aria-label="GitHub">GH</a><a href="#" aria-label="LinkedIn">LI</a><a href="#" aria-label="Email">✉</a></div>
+    <p class="footer-copy">© 2026 Aayush Chapagain · ICT114 Web Development · Wentworth Institute</p>
+  </div>
+</footer>
+<button id="back-to-top" aria-label="Back to top">↑</button>
+<script src="main.js"></script>
+<script>
+  // Filter functionality
+  document.querySelectorAll('.filter-pill').forEach(pill => {
+    pill.addEventListener('click', function() {
+      document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+      this.classList.add('active');
+      const filter = this.dataset.filter;
+      document.querySelectorAll('.project-card').forEach(card => {
+        if (filter === 'all' || card.dataset.category === filter) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  });
+</script>
+</body>
+</html>

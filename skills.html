@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skills — Aayush Chapagain</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    
+    .skill-category { margin-bottom: 3rem; }
+    .skill-category-title {
+      font-family: var(--font-head);
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .skill-category-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+    .skill-item { margin-bottom: 1.25rem; }
+    .skill-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+      font-size: 0.88rem;
+    }
+    .skill-name { font-weight: 500; color: var(--text-primary); }
+    .skill-pct { font-family: var(--font-mono); color: var(--accent); font-size: 0.8rem; }
+    .skill-bar-track {
+      height: 6px;
+      background: var(--bg-card);
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .skill-bar-fill {
+      height: 100%;
+      border-radius: 10px;
+      background: linear-gradient(90deg, var(--accent), var(--neon));
+      width: 0%;
+      transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .skill-bar-fill.animated { width: var(--target-width); }
+
+    
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 1rem;
+    }
+    .tool-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.25rem 1rem;
+      text-align: center;
+      transition: all var(--transition);
+      cursor: default;
+    }
+    .tool-card:hover {
+      border-color: var(--border-accent);
+      background: var(--bg-card-hover);
+      transform: translateY(-3px);
+    }
+    .tool-icon { font-size: 1.75rem; margin-bottom: 0.5rem; }
+    .tool-name { font-size: 0.78rem; color: var(--text-secondary); font-weight: 500; }
+
+    
+    .jump-nav {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+    .jump-nav a {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 0.35rem 0.8rem;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      color: var(--text-secondary);
+      transition: all var(--transition);
+    }
+    .jump-nav a:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-dim); }
+  </style>
+</head>
+<body>
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">AC<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="skills.html">Skills</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="education.html">Education</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="page-wrapper">
+  <div class="page-hero">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span class="sep">/</span><span class="current">Skills</span></nav>
+    <h1 class="page-hero-title">My <span>Skills</span></h1>
+    <p class="page-hero-desc">A snapshot of my technical proficiencies built through coursework, projects, and self-study.</p>
+  </div>
+
+  <section class="section" style="padding-top:1rem">
+    
+    <nav class="jump-nav fade-up" aria-label="Skills section navigation">
+      <a href="#frontend">Front-End</a>
+      <a href="#backend">Back-End & Data</a>
+      <a href="#tools">Tools</a>
+      <a href="#soft">Soft Skills</a>
+    </nav>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem">
+      <div>
+        
+        <div class="skill-category fade-up" id="frontend">
+          <div class="skill-category-title">🎨 Front-End Development</div>
+          <div class="skill-item">
+            <div class="skill-header"><span class="skill-name">HTML5</span><span class="skill-pct">90%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="--target-width:90%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-header"><span class="skill-name">CSS3</span><span class="skill-pct">85%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="--target-width:85%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-header"><span class="skill-name">JavaScript</span><span class="skill-pct">75%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="--target-width:75%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-header"><span class="skill-name">Responsive Design</span><span class="skill-pct">80%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="--target-width:80%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-header"><span class="skill-name">Web Accessibility (WCAG)</span><span class="skill-pct">65%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="--target-width:65%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        
+        <div class="skill-category fade-up d1" id="backend">
+          <div class="skill-category-title">⚙️ Back-End & Data</div>
+          <div class="skill-item">
+            <div class="skill-header"><span class="skill-name">Python</span><span class="skill-pct">70%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="--target-width:70%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-header"><span class="skill-name">SQL / MySQL</span><span class="skill-pct">65%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="--target-width:65%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-header"><span class="skill-name">Node.js (Basics)</span><span class="skill-pct">45%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="--target-width:45%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-header"><span class="skill-name">RESTful APIs</span><span class="skill-pct">55%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="--target-width:55%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-header"><span class="skill-name">Networking Fundamentals</span><span class="skill-pct">60%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="--target-width:60%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    @media (max-width: 768px) {
+      [style*="grid-template-columns:1fr 1fr"] { grid-template-columns: 1fr !important; }
+    }
+
+    
+    <div id="tools" class="fade-up" style="margin-bottom:3rem">
+      <div class="skill-category-title" style="font-family:var(--font-head);font-size:1.1rem;font-weight:700;margin-bottom:1.5rem;display:flex;align-items:center;gap:.75rem">
+        🛠️ Tools &amp; Technologies
+        <span style="flex:1;height:1px;background:var(--border);display:block"></span>
+      </div>
+      <div class="tools-grid">
+        <div class="tool-card fade-up d1"><div class="tool-icon">💻</div><div class="tool-name">VS Code</div></div>
+        <div class="tool-card fade-up d2"><div class="tool-icon">🐙</div><div class="tool-name">Git / GitHub</div></div>
+        <div class="tool-card fade-up d3"><div class="tool-icon">🗄️</div><div class="tool-name">MySQL</div></div>
+        <div class="tool-card fade-up d4"><div class="tool-icon">🐧</div><div class="tool-name">Linux CLI</div></div>
+        <div class="tool-card fade-up d5"><div class="tool-icon">🎨</div><div class="tool-name">Figma</div></div>
+        <div class="tool-card fade-up d6"><div class="tool-icon">📦</div><div class="tool-name">npm</div></div>
+        <div class="tool-card fade-up d1"><div class="tool-icon">🌐</div><div class="tool-name">Chrome DevTools</div></div>
+        <div class="tool-card fade-up d2"><div class="tool-icon">📋</div><div class="tool-name">Trello</div></div>
+      </div>
+    </div>
+
+    
+    <div id="soft" class="fade-up">
+      <div class="skill-category-title" style="font-family:var(--font-head);font-size:1.1rem;font-weight:700;margin-bottom:1.5rem;display:flex;align-items:center;gap:.75rem">
+        🤝 Soft Skills
+        <span style="flex:1;height:1px;background:var(--border);display:block"></span>
+      </div>
+      <div class="grid-3">
+        <div class="card fade-up d1"><strong style="font-family:var(--font-head)">Problem Solving</strong><p style="color:var(--text-secondary);font-size:.85rem;margin-top:.4rem">Breaking complex problems into manageable, logical steps.</p></div>
+        <div class="card fade-up d2"><strong style="font-family:var(--font-head)">Communication</strong><p style="color:var(--text-secondary);font-size:.85rem;margin-top:.4rem">Explaining technical concepts clearly to both technical and non-technical audiences.</p></div>
+        <div class="card fade-up d3"><strong style="font-family:var(--font-head)">Teamwork</strong><p style="color:var(--text-secondary);font-size:.85rem;margin-top:.4rem">Collaborating effectively in group projects and learning from peers.</p></div>
+        <div class="card fade-up d4"><strong style="font-family:var(--font-head)">Time Management</strong><p style="color:var(--text-secondary);font-size:.85rem;margin-top:.4rem">Balancing coursework, projects, and self-directed study effectively.</p></div>
+        <div class="card fade-up d5"><strong style="font-family:var(--font-head)">Adaptability</strong><p style="color:var(--text-secondary);font-size:.85rem;margin-top:.4rem">Quickly picking up new technologies and frameworks as the field evolves.</p></div>
+        <div class="card fade-up d6"><strong style="font-family:var(--font-head)">Attention to Detail</strong><p style="color:var(--text-secondary);font-size:.85rem;margin-top:.4rem">Writing precise, well-tested code with careful consideration of edge cases.</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <nav class="footer-links"><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="skills.html">Skills</a><a href="contact.html">Contact</a></nav>
+    <div class="footer-social"><a href="#" aria-label="GitHub">GH</a><a href="#" aria-label="LinkedIn">LI</a><a href="#" aria-label="Email">✉</a></div>
+    <p class="footer-copy">© 2026 Aayush Chapagain · ICT114 Web Development · Wentworth Institute</p>
+  </div>
+</footer>
+<button id="back-to-top" aria-label="Back to top">↑</button>
+<script src="main.js"></script>
+<script>
+  // Animate skill bars when they scroll into view
+  const bars = document.querySelectorAll('.skill-bar-fill');
+  const barObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('animated');
+        barObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  bars.forEach(b => barObserver.observe(b));
+</script>
+</body>
+</html>

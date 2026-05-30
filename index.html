@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aayush Chapagain — IT Student & Developer</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    
+    .hero {
+      min-height: calc(100vh - var(--nav-h));
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 4rem 2rem;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 70% 50%, rgba(233,69,96,0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 60% at 20% 80%, rgba(0,212,255,0.05) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-mono {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--accent);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .hero-mono::before {
+      content: '';
+      display: block;
+      width: 32px; height: 1px;
+      background: var(--accent);
+    }
+    .hero-name {
+      font-family: var(--font-head);
+      font-size: clamp(3rem, 8vw, 5.5rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.0;
+      margin-bottom: 0.5rem;
+    }
+    .hero-name .highlight { color: var(--accent); }
+    .hero-role {
+      font-family: var(--font-head);
+      font-size: clamp(1.2rem, 3vw, 1.8rem);
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.02em;
+    }
+    
+    .typewriter {
+      display: inline-block;
+      overflow: hidden;
+      white-space: nowrap;
+      border-right: 2px solid var(--accent);
+      animation: typing 3s steps(30) 0.5s both, blink 0.75s step-end 3.5s infinite;
+      max-width: 100%;
+    }
+    @keyframes typing {
+      from { width: 0; }
+      to   { width: 100%; }
+    }
+    @keyframes blink {
+      50% { border-color: transparent; }
+    }
+    .hero-desc {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      max-width: 520px;
+      margin-bottom: 2.5rem;
+      line-height: 1.8;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem; }
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+    }
+    .stat-item { }
+    .stat-num {
+      font-family: var(--font-head);
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.03em;
+    }
+    .stat-num span { color: var(--accent); }
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      letter-spacing: 0.05em;
+    }
+
+    
+    .featured-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .featured-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      transition: all var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .featured-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--neon));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--transition);
+    }
+    .featured-card:hover {
+      border-color: var(--border-accent);
+      background: var(--bg-card-hover);
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-accent);
+    }
+    .featured-card:hover::after { transform: scaleX(1); }
+    .fc-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+    .fc-title {
+      font-family: var(--font-head);
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .fc-desc { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.25rem; }
+    .fc-link {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .fc-link::after { content: '→'; transition: transform var(--transition); }
+    .featured-card:hover .fc-link::after { transform: translateX(4px); }
+
+    
+    .tech-strip {
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 1.5rem 2rem;
+      overflow: hidden;
+    }
+    .tech-scroll {
+      display: flex;
+      gap: 2.5rem;
+      animation: scroll-x 20s linear infinite;
+      width: max-content;
+    }
+    @keyframes scroll-x {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    .tech-item {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .tech-item::before { content: '◆'; color: var(--accent); font-size: 0.5rem; }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">AC<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="skills.html">Skills</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="education.html">Education</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="page-wrapper">
+
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-inner">
+      <div class="hero-mono fade-up d1">IT Student &amp; Developer</div>
+      <h1 class="hero-name fade-up d2">
+        Hello, I'm<br><span class="highlight">Aayush</span>
+      </h1>
+      <div class="hero-role fade-up d3">
+        <span class="typewriter">Web Developer · Problem Solver · IT Student</span>
+      </div>
+      <p class="hero-desc fade-up d4">
+        Bachelor of Information Technology student at Wentworth Institute of Higher Education, Sydney.
+        Passionate about building clean, accessible, and impactful web experiences.
+      </p>
+      <div class="hero-actions fade-up d5">
+        <a href="projects.html" class="btn btn-primary">View My Projects</a>
+        <a href="contact.html" class="btn btn-outline">Get In Touch</a>
+      </div>
+      <div class="hero-stats fade-up d6">
+        <div class="stat-item">
+          <div class="stat-num">8<span>+</span></div>
+          <div class="stat-label">Projects Built</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">5<span>+</span></div>
+          <div class="stat-label">Technologies</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">1<span>st</span></div>
+          <div class="stat-label">Semester 2026</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="tech-strip">
+    <div class="tech-scroll">
+      <span class="tech-item">HTML5</span>
+      <span class="tech-item">CSS3</span>
+      <span class="tech-item">JavaScript</span>
+      <span class="tech-item">Python</span>
+      <span class="tech-item">Git</span>
+      <span class="tech-item">VS Code</span>
+      <span class="tech-item">Responsive Design</span>
+      <span class="tech-item">Web Accessibility</span>
+      <span class="tech-item">Node.js</span>
+      <span class="tech-item">SQL</span>
+      
+      <span class="tech-item">HTML5</span>
+      <span class="tech-item">CSS3</span>
+      <span class="tech-item">JavaScript</span>
+      <span class="tech-item">Python</span>
+      <span class="tech-item">Git</span>
+      <span class="tech-item">VS Code</span>
+      <span class="tech-item">Responsive Design</span>
+      <span class="tech-item">Web Accessibility</span>
+      <span class="tech-item">Node.js</span>
+      <span class="tech-item">SQL</span>
+    </div>
+  </div>
+
+  <section class="section">
+    <span class="section-label fade-up">Explore</span>
+    <h2 class="section-title fade-up d1">What I Bring <span style="color:var(--accent)">to the Table</span></h2>
+    <p class="section-subtitle fade-up d2">From front-end design to back-end logic — here's a snapshot of my capabilities and work.</p>
+    <div class="featured-grid">
+      <a href="skills.html" class="featured-card fade-up d1" style="text-decoration:none;color:inherit">
+        <div class="fc-icon">⚡</div>
+        <div class="fc-title">Technical Skills</div>
+        <div class="fc-desc">HTML5, CSS3, JavaScript, Python, SQL, Git and more — built through coursework and self-directed learning.</div>
+        <div class="fc-link">Explore Skills</div>
+      </a>
+      <a href="projects.html" class="featured-card fade-up d2" style="text-decoration:none;color:inherit">
+        <div class="fc-icon">🚀</div>
+        <div class="fc-title">Projects</div>
+        <div class="fc-desc">Real-world projects from web applications to database systems — each one solving a genuine problem.</div>
+        <div class="fc-link">View Projects</div>
+      </a>
+      <a href="about.html" class="featured-card fade-up d3" style="text-decoration:none;color:inherit">
+        <div class="fc-icon">👤</div>
+        <div class="fc-title">About Me</div>
+        <div class="fc-desc">IT student, curious learner, and aspiring developer. Get to know the person behind the code.</div>
+        <div class="fc-link">Read More</div>
+      </a>
+      <a href="education.html" class="featured-card fade-up d4" style="text-decoration:none;color:inherit">
+        <div class="fc-icon">🎓</div>
+        <div class="fc-title">Education</div>
+        <div class="fc-desc">Bachelor of IT at Wentworth Institute — studying web development, networking, databases, and systems.</div>
+        <div class="fc-link">View Education</div>
+      </a>
+      <a href="blog.html" class="featured-card fade-up d5" style="text-decoration:none;color:inherit">
+        <div class="fc-icon">✍️</div>
+        <div class="fc-title">Blog</div>
+        <div class="fc-desc">Thoughts on web development, study life in Sydney, and lessons learned from building real projects.</div>
+        <div class="fc-link">Read Blog</div>
+      </a>
+      <a href="contact.html" class="featured-card fade-up d6" style="text-decoration:none;color:inherit">
+        <div class="fc-icon">📬</div>
+        <div class="fc-title">Contact</div>
+        <div class="fc-desc">Interested in collaborating, hiring, or just saying hello? Send me a message and I'll get back to you.</div>
+        <div class="fc-link">Get In Touch</div>
+      </a>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="skills.html">Skills</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="footer-social">
+      <a href="#" aria-label="GitHub">GH</a>
+      <a href="#" aria-label="LinkedIn">LI</a>
+      <a href="#" aria-label="Email">✉</a>
+    </div>
+    <p class="footer-copy">© 2026 Aayush Chapagain · ICT114 Web Development · Wentworth Institute</p>
+  </div>
+</footer>
+
+<button id="back-to-top" aria-label="Back to top">↑</button>
+<script src="main.js"></script>
+</body>
+</html>
